@@ -1,0 +1,741 @@
+*{
+    margin:0;
+    box-sizing: border-box;
+}
+
+:root{
+    --bg_color:#0a0e14;
+    --card_bg:#121921;
+    --logo:#00a8e1;
+    --text:#ffffff;
+}
+
+body{
+    background-color: var(--bg_color);
+    color:var(--text);
+    font-family:"Poppins", sans-serif;
+    box-sizing: border-box;
+    margin:0;
+    overflow-x: hidden;
+}
+
+
+/*************************************************************       NAVBAR         *******************************************************************/
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 5%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3); /*horizontal offset, vertical offset, blur, color */
+}
+.logo span {
+    color: var(--logo);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.nav_links a{
+    color:white;
+    text-decoration:none;
+}
+
+.toggle_menu {
+    display: none; /* hidden on desktop so it is seen only on phones */
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+.nav_links a {
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    font-size: 20px;
+    position: relative;
+    color: white;
+    transition: color 0.3s ease; /*targets the color of the links, for 0.3sec, slow start- then fast -then slow end*/
+}
+
+.nav_links a:hover {
+    color: #ffcc00; /* accent color on hover */
+}
+
+.nav_links a::after {
+    content: "";
+    position: absolute;
+    width: 0%; /*make the underline initially invisible*/
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #ffcc00; /* accent color */
+    transition: width 0.3s;
+}
+
+.nav_links a:hover::after {
+    width: 100%; /*makes the underline visible*/
+}
+
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+/*************************************************************       NAV BAR        *******************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+/*************************************************************       HERO         *******************************************************************/
+.hero{
+    min-height:100vh;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    position:relative;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image:
+    linear-gradient(to right, 
+    rgba(10,14,20,1) 0%,
+    rgba(10,14,20,0) 30%,
+    rgba(10,14,20,0) 70%,
+    rgba(10,14,20,1) 100%)
+    ,url("https://assets.nflxext.com/ffe/siteui/vlv3/5fdf74ca-9a31-4332-8c68-9d25eb2d30d3/web/LB-en-20260223-TRIFECTA-perspective_82004476-6631-49f7-bdd5-aca1df7f9abe_large.jpg");
+}
+
+
+.search_overlay{
+    position:absolute;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding:40px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px); /*applies the blur effect to the content behind the the search_overlay*/
+}
+
+.search_box{
+    display: flex;
+    margin-top: 20px;
+}
+
+.search_container{
+    padding:20px 5%;
+    margin-bottom: 20px;
+}
+
+.filter_group{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding:20px;
+    gap:10px;
+    max-width:800px;
+}
+
+.genre_group{
+    background-color: white;
+    color: var(--bg_color);
+    font-size: 15px;
+}
+
+.search_grp input{
+    padding:15px;
+    width:300px;
+    border: none;
+    border-radius: 30px 0 0 30px; /* make the input rounded from one side only left top and bottom*/
+    background-color: white;
+    color:var(--bg_color)
+}
+
+.search_grp button{
+    padding:15px 25px;
+    border:none;
+    background: var(--logo);
+    color:white;
+    border-radius:0 30px 30px 0; /*make the search rounded from one side only right top and bottom*/
+    cursor: pointer;
+}
+
+.genre_group , .search_grp{
+    width:100%;
+    height:45px;
+}
+
+.search_grp{
+    display: flex;
+}
+
+/*************************************************************          HERO          *******************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+/*************************************************************          MOVIES         *******************************************************************/
+
+.content_container{
+    padding:50px 4%;
+}
+
+.shelf{
+    margin: 40px 0;
+    padding: 0 5%;
+}
+
+.shelf h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+    color:rgb(195, 193, 193);
+}
+
+.shelf_wrapper{
+    position:relative;
+    display:flex;
+    align-items: center;
+    width:100%;
+}
+
+.movie_row{
+    display:flex;
+    gap:15px;
+    overflow-x: auto; /*Lets us scroll on the x axis (horizontally) if the movies are more than the container's width*/
+    scroll-behavior: smooth;
+    padding: 20px 0;
+}
+
+/* this is a pseudo element that is specific to webkit browsers(chrome,safari,edge)*/ 
+.movie_row::-webkit-scrollbar{
+    display: none; /* hide the scroll bar implemented above from our view inorder to add the left & right buttons*/
+}
+
+.scroll_btn{
+    position:absolute;
+    background: rgba(255, 255, 255, 0.7);
+    color: white;
+    border: none;
+    padding:10px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.scroll_btn.left{
+    left:-20px;
+}
+.scroll_btn.right{
+    right:-20px;
+}
+
+/**added by JS in the fetch_movies() function**/
+.movie_card{
+    min-width:280px;
+    height:370px;
+    gap: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+    background: #222;
+   
+}
+
+.poster_container{
+    width:100%;
+    height:100%;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.movie_card:hover{
+    transform:scale(1.1);
+    z-index: 5;
+}
+
+.poster_container img{
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    display: block;
+    object-position: center; /*centers the image within its container*/
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.card_overlay{
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /*makes it initially invisible*/
+    transition: 0.3s;
+}
+
+.movie_card:hover .card_overlay{
+    opacity: 1; /*making it visible upon hovering over its content*/
+}
+.add_watchlist_btn{
+    width:100%;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: var(--logo);
+    color:white;
+    border:none;
+    border-radius: 5px;
+    padding:10px 0;
+    cursor: pointer;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition:0.3s;
+}
+
+.add_watchlist_btn:hover{
+    background: var(--bg_color);
+}
+
+.icon_btn{
+    background:#007bff; 
+    color:white;
+    width:50px;
+    height:45px;
+    border-radius:50%;
+    padding: 5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    border:none;
+}
+
+.icon_btn:hover{
+    background:#0056b3;
+    transform:scale(1.1);
+}
+
+/*************************************************************         MOVIES          *******************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*************************************************************     MODEL     *******************************************************************/
+
+/*applied to the body when it has the class model_open*/
+body.model_open{
+    overflow: hidden; /* prevents the main body from scrolling when the model(details) is opened to keep the focus on it*/
+}
+.model{
+    display:none; /*hide it initially till it is changed by js*/
+    position:fixed !important;
+    z-index:2000000 !important;
+    left:0 !important;
+    top:0 !important;
+    width:100% !important;
+    height:100% !important;
+    background-color: rgba(0, 0, 0, 0.9); /*makes the bg of somewhat black color */
+    backdrop-filter: blur(8px); /*adds a blur effect to the bg of the model so the focus is on the model*/
+    justify-content: center;
+    align-items: center;
+}
+
+.model_content{
+    background-color: var(--card_bg);
+    margin: 5% auto;
+    padding:40px;
+    width:80%;
+    max-width: 1000px;
+    border-radius: 15px;
+    position:relative;
+    color: white;
+    min-height:500px;
+}
+
+.model_body{
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+}
+.model_left{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+    width:300px;
+}
+.model_left img{
+    width:100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.model_action_area{
+    width:100%;
+}
+
+.platform_icons img{
+    width: 40px;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+.model_right{
+    flex:2;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+
+#model_title{
+    font-size:32px;
+    font-weight:bold;
+}
+
+#model_meta{
+    font-size:18px;
+    opacity:0.9;
+}
+
+
+#model_cast{
+    font-size:18px;
+    line-height:1.6;
+}
+
+#model_plot{
+    font-size:17px;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+
+#streaming_platforms{
+    font-size:18px;
+    margin-top:10px;
+}
+
+#model_meta,
+#model_cast,
+#model_plot,
+#streaming_platforms{
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+.close_model{
+    position: absolute;
+    right:25px;
+    top:15px;
+    z-index: 2000;
+    color: white;
+    font-size: 35px;
+    cursor:pointer;
+}
+
+/*************************************************************        MODEl        *******************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+/*************************************************************         WATCHLIST       *******************************************************************/
+
+.watchlist_container{
+    padding:80px 4%;
+    margin-right:4%;
+}
+
+.watchlist_grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); /*create as many columns as fit in the container,at least 180px wide and can stretch to fill the available space.*/
+    gap:105px;
+    padding-top: 20px;
+}
+
+.watchlist_container h1{
+    margin-top:40px;
+    margin-bottom: 20px;
+}
+
+#watchlist_count{
+    background:#00a8e1;
+    padding:3px 8px;
+    border-radius:10px;
+    font-size:12px;
+    margin-left:5px;
+}
+
+/*************************************************************         WATCHLIST      *******************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+/*************************************************************    FOOTER    *******************************************************************/
+footer {
+    margin-top: 50px;
+    padding: 60px 0; 
+    background: linear-gradient(135deg, #013a4c, #0290c4); 
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-direction: row;
+    margin-bottom: 20px;
+}
+ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+ul li a::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+}
+
+ul li a:hover::after {
+    width: 100%;
+}
+
+ul li a:hover {
+    color: #ffcc00;
+}
+/*************************************************************        FOOTER        *******************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*************************************************************         MEDIA QUERIES          *******************************************************************/
+
+@media (max-width:428px){
+    .navbar{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 15px 5%;
+        height:120px;
+    }
+    .nav_links{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        width:100%;
+        position: static;
+        padding:20px 0;
+        background: transparent;
+        visibility: visible !important;
+    }    
+    .nav_links a{
+        color: white !important;
+        padding:5px 10px;
+        white-space: nowrap;
+        border: none;
+        font-size:10px;
+    }
+    .logo{
+        font-size: 20px;
+        margin-bottom: 15px;
+        text-align: center;
+        width:100%;
+    }
+
+    .search_overlay h1{
+        font-size: 1.5rem;
+    }
+    .movie_row{
+        display: grid;
+        grid-auto-flow: column;/*new items are added horizontally, creating columns instead of rows.*/
+        grid-auto-columns: 100%; /* each column will be as wide as the grid container itself.*/
+        gap:10px;
+        overflow-x: auto;
+    }
+    
+}
+
+@media (max-width: 768px) {
+    .toggle_menu {
+        display: block; /*show the toggler*/
+        margin-left: auto;
+    }
+    .nav_links {
+        display: none; /* hide links */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 14, 20, 0.95);
+        flex-direction: column;
+        padding: 20px 0;
+        text-align: center;
+        border-bottom: 2px solid var(--logo);
+    }
+
+    /* this class is added by js */
+    .nav_links.active {
+        display: flex;
+    }
+
+    .nav_links a {
+        margin: 15px 0;
+        width: 100%;
+        display: block;
+    }
+    .hero_form {
+        max-width: 90% !important;
+    }
+    
+    .search_box {
+        width: 100%;
+    }
+
+    .search_box input {
+        width: 100%;
+    }
+
+}
+
+@media(max-width: 1440px){
+    .navbar{
+        padding:25px 5%;
+        border-bottom: 2px solid rgba(255,255,255,0.1);
+    }
+    .nav_links a{
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+}
+
+@media(min-width: 2260px){
+    .navbar{
+        height: 120px;
+        padding: 0 10%;
+    }
+    .logo{
+        font-size:48px;
+    }
+    .nav_links a{
+        font-size: 28px;
+        margin-left: 50px;
+        font-weight: 600;
+    }
+
+    .search_overlay{
+        max-width: 1000px;
+        padding: 6px;
+    }
+    #user_search , .genre_group{
+        height:70px;
+        font-size: 1.5rem;
+    }
+    .search_overlay h1{
+        font-size: 4rem;
+    }
+    .hero_form{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .search_grp , .genre_group{
+        height:80px;
+        font-size: 26px;
+        width:100%;
+    }
+}
+
+/*************************************************************         MEDIA QUERIES          *******************************************************************/
